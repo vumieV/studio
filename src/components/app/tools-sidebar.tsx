@@ -187,8 +187,8 @@ export function ToolsSidebar({
                 <CardContent className="p-4 pt-0">
                     <RadioGroup defaultValue="classic" onValueChange={setSelectedTemplate} className="space-y-2">
                         <div className="flex items-center space-x-2"><RadioGroupItem value="classic" id="t-classic" /><Label htmlFor="t-classic">Classic</Label></div>
-                        <div className="flex items-center space-x-2"><RadioGroupItem value="modern" id="t-modern" disabled /><Label htmlFor="t-modern" className="text-muted-foreground">Modern (Coming Soon)</Label></div>
-                        <div className="flex items-center space-x-2"><RadioGroupItem value="creative" id="t-creative" disabled /><Label htmlFor="t-creative" className="text-muted-foreground">Creative (Coming Soon)</Label></div>
+                        <div className="flex items-center space-x-2"><RadioGroupItem value="modern" id="t-modern" /><Label htmlFor="t-modern">Modern</Label></div>
+                        <div className="flex items-center space-x-2"><RadioGroupItem value="creative" id="t-creative" /><Label htmlFor="t-creative">Creative</Label></div>
                     </RadioGroup>
                 </CardContent>
             </Card>

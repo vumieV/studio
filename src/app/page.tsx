@@ -12,20 +12,20 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 
 const initialProfile: ProfileData = {
   personal: {
-    fullName: 'John Doe',
-    email: 'john.doe@example.com',
-    phone: '123-456-7890',
-    address: 'Anytown, USA',
-    linkedin: 'https://linkedin.com/in/johndoe',
-    website: 'https://johndoe.dev',
+    fullName: 'Amahle Ngwenya',
+    email: 'amahle.ngwenya@capaciti.org.za',
+    phone: '+27 63 434 2824',
+    address: 'Durban, SA',
+    linkedin: 'https://linkedin.com/in/amahleN',
+    website: 'https://AmahleN.dev',
     summary: 'A passionate software developer with 5+ years of experience in building web applications using modern JavaScript frameworks. Proven ability to lead projects and mentor junior developers. Seeking to leverage my skills to build innovative solutions.',
   },
   experience: [
-    { id: '1', jobTitle: 'Senior Software Engineer', company: 'Innovatech Solutions', location: 'Metropolis', startDate: 'Jan 2020', endDate: 'Present', responsibilities: ['Led the development of a new client-facing dashboard using React and Next.js, resulting in a 20% increase in user engagement.', 'Architected and implemented a scalable microservices backend with Node.js and Express.', 'Mentored and coached a team of 3 junior developers.'] },
-    { id: '2', jobTitle: 'Software Developer', company: 'Data Systems Inc.', location: 'Metropolis', startDate: 'Jun 2017', endDate: 'Dec 2019', responsibilities: ['Developed and maintained features for a large-scale enterprise CRM system.', 'Collaborated with cross-functional teams to define and ship new features.', 'Improved application performance by 15% through code optimization and database query tuning.'] },
+    { id: '1', jobTitle: 'Junior Software Engineer', company: 'CAPACITI', location: 'Durban', startDate: 'Oct 2025', endDate: 'Present', responsibilities: ['Led the development of a new client-facing dashboard using React and Next.js, resulting in a 20% increase in user engagement.',] },
+  
   ],
   education: [
-    { id: '1', institution: 'State University', degree: 'Bachelor of Science', fieldOfStudy: 'Computer Science', startDate: 'Aug 2013', endDate: 'May 2017' },
+    { id: '1', institution: 'Durban University of Technology', degree: 'Diploma in ICT', fieldOfStudy: 'Information Technology', startDate: 'Feb 2022', endDate: 'Nov 2024' },
   ],
   skills: [
     { id: '1', name: 'React' },

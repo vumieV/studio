@@ -68,11 +68,137 @@ const TemplateClassic = ({ profile, resumeContent }: { profile: ProfileData, res
   </div>
 );
 
+const TemplateModern = ({ profile, resumeContent }: { profile: ProfileData, resumeContent: string | null }) => (
+    <div className="p-8 bg-white text-gray-800" style={{ fontFamily: "'Inter', sans-serif" }}>
+      <div className="flex gap-8">
+        <div className="w-1/3">
+          <h1 className="text-3xl font-bold text-primary mb-4">{profile.personal.fullName || "Your Name"}</h1>
+          <div className="space-y-2 text-xs">
+            {profile.personal.phone && <span className="flex items-center gap-1.5"><Phone size={12} /> {profile.personal.phone}</span>}
+            {profile.personal.email && <span className="flex items-center gap-1.5"><Mail size={12} /> {profile.personal.email}</span>}
+            {profile.personal.address && <span className="flex items-center gap-1.5"><MapPin size={12} /> {profile.personal.address}</span>}
+            {profile.personal.linkedin && <a href={profile.personal.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-primary"><Linkedin size={12} /> LinkedIn</a>}
+            {profile.personal.website && <a href={profile.personal.website} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-primary"><Globe size={12} /> Website</a>}
+          </div>
+          <hr className="my-6 border-border" />
+          <div>
+            <h2 className="text-lg font-semibold text-primary mb-3">Skills</h2>
+            {profile.skills?.length > 0 ? (
+              <div className="flex flex-wrap gap-2">
+                {profile.skills.map(skill => <span key={skill.id} className="bg-secondary text-secondary-foreground rounded-full px-3 py-1 text-xs font-medium">{skill.name}</span>)}
+              </div>
+            ) : <p className="text-sm text-muted-foreground">Your skills will be shown here.</p>}
+          </div>
+        </div>
+        <div className="w-2/3">
+          {resumeContent ? (
+            <div className="prose prose-sm max-w-none prose-headings:text-primary prose-h2:text-lg prose-h3:text-base" dangerouslySetInnerHTML={{ __html: resumeContent.replace(/\n/g, '<br />') }} />
+          ) : (
+            <div className="space-y-6">
+              <section>
+                <h2 className="text-lg font-semibold text-primary pb-1 mb-2">Professional Summary</h2>
+                <p className="text-sm">{profile.personal.summary || 'Your professional summary will appear here.'}</p>
+              </section>
+              <section>
+                <h2 className="text-lg font-semibold text-primary pb-1 mb-2">Work Experience</h2>
+                {profile.experience?.length > 0 ? profile.experience.map(exp => (
+                  <div key={exp.id} className="mb-4">
+                    <h3 className="font-bold text-base">{exp.jobTitle}</h3>
+                    <p className="italic text-sm text-muted-foreground">{exp.company} | {exp.location} | {exp.startDate} - {exp.endDate}</p>
+                    <ul className="list-disc pl-5 mt-2 space-y-1 text-sm">
+                      {(exp.responsibilities || []).map((resp, i) => <li key={i}>{resp}</li>)}
+                    </ul>
+                  </div>
+                )) : <p className="text-sm text-muted-foreground">Your work experience will be listed here.</p>}
+              </section>
+              <section>
+                <h2 className="text-lg font-semibold text-primary pb-1 mb-2">Education</h2>
+                {profile.education?.length > 0 ? profile.education.map(edu => (
+                  <div key={edu.id} className="mb-4">
+                    <h3 className="font-bold text-base">{edu.degree} in {edu.fieldOfStudy}</h3>
+                    <p className="italic text-sm text-muted-foreground">{edu.institution} | {edu.startDate} - {edu.endDate}</p>
+                  </div>
+                )) : <p className="text-sm text-muted-foreground">Your education details will appear here.</p>}
+              </section>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+);
+
+const TemplateCreative = ({ profile, resumeContent }: { profile: ProfileData, resumeContent: string | null }) => (
+    <div className="p-8 bg-white text-gray-800" style={{ fontFamily: "'Inter', sans-serif" }}>
+        <header className="bg-accent text-accent-foreground p-8 rounded-t-lg -m-8 mb-8">
+            <h1 className="text-4xl font-bold mb-1">{profile.personal.fullName || "Your Name"}</h1>
+            <p className="text-lg text-accent-foreground/80">Software Developer</p>
+        </header>
+
+        <div className="grid grid-cols-3 gap-8">
+            <div className="col-span-2">
+                {resumeContent ? (
+                     <div className="prose prose-sm max-w-none prose-headings:text-primary prose-headings:border-b prose-headings:border-border prose-headings:pb-1 prose-h2:text-xl prose-h3:text-base" dangerouslySetInnerHTML={{ __html: resumeContent.replace(/\n/g, '<br />') }} />
+                ) : (
+                    <div className="space-y-6">
+                        <section>
+                          <h2 className="text-xl font-semibold border-b border-border text-primary pb-1 mb-3">Professional Summary</h2>
+                          <p className="text-sm">{profile.personal.summary || 'Your professional summary will appear here.'}</p>
+                        </section>
+                        <section>
+                          <h2 className="text-xl font-semibold border-b border-border text-primary pb-1 mb-3">Work Experience</h2>
+                          {profile.experience?.length > 0 ? profile.experience.map(exp => (
+                            <div key={exp.id} className="mb-4">
+                              <h3 className="font-bold text-base">{exp.jobTitle}</h3>
+                              <p className="italic text-sm text-muted-foreground">{exp.company} | {exp.location} | {exp.startDate} - {exp.endDate}</p>
+                              <ul className="list-disc pl-5 mt-2 space-y-1 text-sm">
+                                {(exp.responsibilities || []).map((resp, i) => <li key={i}>{resp}</li>)}
+                              </ul>
+                            </div>
+                          )) : <p className="text-sm text-muted-foreground">Your work experience will be listed here.</p>}
+                        </section>
+                    </div>
+                )}
+            </div>
+            <div className="col-span-1 space-y-6">
+                <section>
+                    <h2 className="text-lg font-semibold text-primary pb-1 mb-3">Contact</h2>
+                     <div className="space-y-2 text-xs">
+                        {profile.personal.phone && <span className="flex items-center gap-1.5"><Phone size={12} /> {profile.personal.phone}</span>}
+                        {profile.personal.email && <span className="flex items-center gap-1.5"><Mail size={12} /> {profile.personal.email}</span>}
+                        {profile.personal.address && <span className="flex items-center gap-1.5"><MapPin size={12} /> {profile.personal.address}</span>}
+                        {profile.personal.linkedin && <a href={profile.personal.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-primary"><Linkedin size={12} /> LinkedIn</a>}
+                        {profile.personal.website && <a href={profile.personal.website} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-primary"><Globe size={12} /> Website</a>}
+                    </div>
+                </section>
+                 <section>
+                    <h2 className="text-lg font-semibold text-primary pb-1 mb-3">Education</h2>
+                    {profile.education?.length > 0 ? profile.education.map(edu => (
+                        <div key={edu.id} className="mb-4">
+                        <h3 className="font-bold text-base">{edu.degree}</h3>
+                        <p className="text-sm">{edu.fieldOfStudy}</p>
+                        <p className="italic text-xs text-muted-foreground">{edu.institution}</p>
+                        <p className="italic text-xs text-muted-foreground">{edu.startDate} - {edu.endDate}</p>
+                        </div>
+                    )) : <p className="text-sm text-muted-foreground">Your education details will appear here.</p>}
+                </section>
+                 <section>
+                    <h2 className="text-lg font-semibold text-primary pb-1 mb-3">Skills</h2>
+                    {profile.skills?.length > 0 ? (
+                        <div className="flex flex-wrap gap-2">
+                        {profile.skills.map(skill => <span key={skill.id} className="bg-secondary text-secondary-foreground rounded-full px-3 py-1 text-xs font-medium">{skill.name}</span>)}
+                        </div>
+                    ) : <p className="text-sm text-muted-foreground">Your skills will be shown here.</p>}
+                </section>
+            </div>
+        </div>
+    </div>
+);
+
 
 const templates: { [key: string]: React.FC<any> } = {
   classic: TemplateClassic,
-  modern: TemplateClassic, // Placeholder
-  creative: TemplateClassic, // Placeholder
+  modern: TemplateModern,
+  creative: TemplateCreative,
 };
 
 export function ResumePreview({ profile, resumeContent, templateId, forwardedRef }: ResumePreviewProps) {
