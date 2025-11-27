@@ -24,11 +24,12 @@ interface ToolsSidebarProps {
     onGenerate: () => void;
     onOptimize: (industry: string, jobDesc: string) => void;
     onMatch: (jobDesc: string) => void;
-    onExport: (format: 'html') => void;
+    onExport: (format: 'html' | 'pdf') => void;
     setSelectedTemplate: Dispatch<SetStateAction<string>>;
     isGenerating: boolean;
     isOptimizing: boolean;
     isMatching: boolean;
+    isExporting: boolean;
     jobMatchAnalysis: string | null;
     jobDescToMatch: string;
     setJobDescToMatch: Dispatch<SetStateAction<string>>;
@@ -49,6 +50,7 @@ export function ToolsSidebar({
     isGenerating,
     isOptimizing,
     isMatching,
+    isExporting,
     jobMatchAnalysis,
     jobDescToMatch,
     setJobDescToMatch,
@@ -204,7 +206,10 @@ export function ToolsSidebar({
                     </div>
                 </CardHeader>
                 <CardContent className="flex gap-2 p-4 pt-0">
-                    <Button variant="outline" className="flex-1" onClick={() => alert('PDF export coming soon!')}>PDF</Button>
+                    <Button variant="outline" className="flex-1" onClick={() => onExport('pdf')} disabled={isExporting}>
+                        {isExporting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                        PDF
+                    </Button>
                     <Button variant="outline" className="flex-1" onClick={() => alert('DOCX export coming soon!')}>DOCX</Button>
                     <Button variant="outline" className="flex-1" onClick={() => onExport('html')}>HTML</Button>
                 </CardContent>

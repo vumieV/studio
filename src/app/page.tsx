@@ -9,6 +9,8 @@ import { ToolsSidebar } from '@/components/app/tools-sidebar';
 import { ResumePreview } from '@/components/app/resume-preview';
 import { useToast } from '@/hooks/use-toast';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
 
 const initialProfile: ProfileData = {
   personal: {
@@ -50,6 +52,7 @@ export default function Home() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [isOptimizing, setIsOptimizing] = useState(false);
   const [isMatching, setIsMatching] = useState(false);
+  const [isExporting, setIsExporting] = useState(false);
 
   const { toast } = useToast();
   const resumePreviewRef = useRef<HTMLDivElement>(null);
@@ -100,8 +103,13 @@ export default function Home() {
     setIsMatching(false);
   };
 
-  const handleExport = (format: 'html') => {
-    if (format === 'html' && resumePreviewRef.current) {
+  const handleExport = async (format: 'html' | 'pdf') => {
+    if (!resumePreviewRef.current) {
+        toast({ variant: 'destructive', title: 'Error', description: 'Resume preview is not available.' });
+        return;
+    }
+
+    if (format === 'html') {
         const content = resumePreviewRef.current.innerHTML;
         const blob = new Blob([`<html><head><link href="https://rsms.me/inter/inter.css" rel="stylesheet"><style>body{font-family: "Inter", sans-serif;}</style></head><body>${content}</body></html>`], { type: 'text/html' });
         const url = URL.createObjectURL(blob);
@@ -113,6 +121,51 @@ export default function Home() {
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
         toast({ title: 'Success', description: 'HTML file downloaded.' });
+    } else if (format === 'pdf') {
+        setIsExporting(true);
+        try {
+            const canvas = await html2canvas(resumePreviewRef.current, {
+                scale: 2, // Higher scale for better quality
+                useCORS: true,
+                logging: false,
+            });
+            const imgData = canvas.toDataURL('image/png');
+            
+            // A4 dimensions in mm: 210 x 297
+            const pdf = new jsPDF({
+                orientation: 'portrait',
+                unit: 'mm',
+                format: 'a4',
+            });
+
+            const pdfWidth = pdf.internal.pageSize.getWidth();
+            const pdfHeight = pdf.internal.pageSize.getHeight();
+            const canvasWidth = canvas.width;
+            const canvasHeight = canvas.height;
+            const ratio = canvasWidth / canvasHeight;
+            
+            let imgWidth = pdfWidth;
+            let imgHeight = imgWidth / ratio;
+            
+            // If the image height is greater than the page height, scale it down.
+            if (imgHeight > pdfHeight) {
+                imgHeight = pdfHeight;
+                imgWidth = imgHeight * ratio;
+            }
+
+            const x = (pdfWidth - imgWidth) / 2;
+            const y = 0; // Start from top
+
+            pdf.addImage(imgData, 'PNG', x, y, imgWidth, imgHeight);
+            pdf.save('resume.pdf');
+            toast({ title: 'Success', description: 'PDF file downloaded.' });
+
+        } catch (error) {
+            console.error('Error generating PDF:', error);
+            toast({ variant: 'destructive', title: 'Error', description: 'Failed to generate PDF.' });
+        } finally {
+            setIsExporting(false);
+        }
     }
   };
 
@@ -132,6 +185,7 @@ export default function Home() {
                     isGenerating={isGenerating}
                     isOptimizing={isOptimizing}
                     isMatching={isMatching}
+                    isExporting={isExporting}
                     jobMatchAnalysis={jobMatchAnalysis}
                     jobDescToMatch={jobDescToMatch}
                     setJobDescToMatch={setJobDescToMatch}
