@@ -1,0 +1,88 @@
+'use client';
+import type { ProfileData } from '@/lib/types';
+import { Mail, Phone, Linkedin, Globe, MapPin } from 'lucide-react';
+import { cn } from '@/lib/utils';
+
+interface ResumePreviewProps {
+  profile: ProfileData;
+  resumeContent: string | null;
+  templateId: string;
+  forwardedRef: React.Ref<HTMLDivElement>;
+}
+
+const TemplateClassic = ({ profile, resumeContent }: { profile: ProfileData, resumeContent: string | null }) => (
+  <div className="p-8 bg-white text-gray-800 font-light" style={{ fontFamily: "'Inter', sans-serif" }}>
+    <header className="text-center mb-8">
+      <h1 className="text-4xl font-bold text-primary mb-1">{profile.personal.fullName || "Your Name"}</h1>
+      <div className="flex justify-center items-center flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+        {profile.personal.phone && <span className="flex items-center gap-1.5"><Phone size={12} /> {profile.personal.phone}</span>}
+        {profile.personal.email && <span className="flex items-center gap-1.5"><Mail size={12} /> {profile.personal.email}</span>}
+        {profile.personal.address && <span className="flex items-center gap-1.5"><MapPin size={12} /> {profile.personal.address}</span>}
+        {profile.personal.linkedin && <a href={profile.personal.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-primary"><Linkedin size={12} /> LinkedIn</a>}
+        {profile.personal.website && <a href={profile.personal.website} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-primary"><Globe size={12} /> Website</a>}
+      </div>
+    </header>
+
+    {resumeContent ? (
+        <div className="prose prose-sm max-w-none prose-headings:text-primary prose-headings:border-b-2 prose-headings:border-primary prose-headings:pb-1 prose-h2:text-xl prose-h3:text-base" dangerouslySetInnerHTML={{ __html: resumeContent.replace(/\n/g, '<br />') }} />
+    ) : (
+      <div className="space-y-6">
+        <section>
+          <h2 className="text-xl font-semibold border-b-2 border-primary text-primary pb-1 mb-3">Professional Summary</h2>
+          <p className="text-sm">{profile.personal.summary || 'Your professional summary will appear here. Fill out the form and use the AI to generate it!'}</p>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-semibold border-b-2 border-primary text-primary pb-1 mb-3">Work Experience</h2>
+          {profile.experience?.length > 0 ? profile.experience.map(exp => (
+            <div key={exp.id} className="mb-4">
+              <h3 className="font-bold text-base">{exp.jobTitle}</h3>
+              <p className="italic text-sm text-muted-foreground">{exp.company} | {exp.location} | {exp.startDate} - {exp.endDate}</p>
+              <ul className="list-disc pl-5 mt-2 space-y-1 text-sm">
+                {(exp.responsibilities || []).map((resp, i) => <li key={i}>{resp}</li>)}
+              </ul>
+            </div>
+          )) : <p className="text-sm text-muted-foreground">Your work experience will be listed here.</p>}
+        </section>
+
+        <section>
+          <h2 className="text-xl font-semibold border-b-2 border-primary text-primary pb-1 mb-3">Education</h2>
+          {profile.education?.length > 0 ? profile.education.map(edu => (
+            <div key={edu.id} className="mb-4">
+              <h3 className="font-bold text-base">{edu.degree} in {edu.fieldOfStudy}</h3>
+              <p className="italic text-sm text-muted-foreground">{edu.institution} | {edu.startDate} - {edu.endDate}</p>
+            </div>
+          )) : <p className="text-sm text-muted-foreground">Your education details will appear here.</p>}
+        </section>
+
+        <section>
+          <h2 className="text-xl font-semibold border-b-2 border-primary text-primary pb-1 mb-3">Skills</h2>
+          {profile.skills?.length > 0 ? (
+            <div className="flex flex-wrap gap-2">
+              {profile.skills.map(skill => <span key={skill.id} className="bg-secondary text-secondary-foreground rounded-full px-3 py-1 text-xs font-medium">{skill.name}</span>)}
+            </div>
+          ) : <p className="text-sm text-muted-foreground">Your skills will be shown here.</p>}
+        </section>
+      </div>
+    )}
+  </div>
+);
+
+
+const templates: { [key: string]: React.FC<any> } = {
+  classic: TemplateClassic,
+  modern: TemplateClassic, // Placeholder
+  creative: TemplateClassic, // Placeholder
+};
+
+export function ResumePreview({ profile, resumeContent, templateId, forwardedRef }: ResumePreviewProps) {
+  const SelectedTemplate = templates[templateId] || TemplateClassic;
+
+  return (
+    <div className="bg-background shadow-lg rounded-lg overflow-auto flex-1">
+        <div ref={forwardedRef}>
+            <SelectedTemplate profile={profile} resumeContent={resumeContent} />
+        </div>
+    </div>
+  );
+}
