@@ -21,6 +21,7 @@ const initialProfile: ProfileData = {
     linkedin: 'https://linkedin.com/in/amahleN',
     website: 'https://AmahleN.dev',
     summary: 'A passionate software developer with 5+ years of experience in building web applications using modern JavaScript frameworks. Proven ability to lead projects and mentor junior developers. Seeking to leverage my skills to build innovative solutions.',
+    profilePicture: null,
   },
   experience: [
     { id: '1', jobTitle: 'Junior Software Engineer', company: 'CAPACITI', location: 'Durban', startDate: 'Oct 2025', endDate: 'Present', responsibilities: ['Led the development of a new client-facing dashboard using React and Next.js, resulting in a 20% increase in user engagement.',] },
@@ -44,6 +45,7 @@ export default function Home() {
   const [resumeContent, setResumeContent] = useState<string | null>(null);
   const [selectedTemplate, setSelectedTemplate] = useState('classic');
   const [jobMatchAnalysis, setJobMatchAnalysis] = useState<string | null>(null);
+  const [primaryColor, setPrimaryColor] = useState('231 48% 48%');
 
   const [jobDescToMatch, setJobDescToMatch] = useState('');
   const [industryToOptimize, setIndustryToOptimize] = useState('');
@@ -182,6 +184,8 @@ export default function Home() {
                     onMatch={handleMatch}
                     onExport={handleExport}
                     setSelectedTemplate={setSelectedTemplate}
+                    primaryColor={primaryColor}
+                    setPrimaryColor={setPrimaryColor}
                     isGenerating={isGenerating}
                     isOptimizing={isOptimizing}
                     isMatching={isMatching}
@@ -208,6 +212,7 @@ export default function Home() {
                 profile={profile} 
                 resumeContent={resumeContent} 
                 templateId={selectedTemplate}
+                primaryColor={primaryColor}
                 forwardedRef={resumePreviewRef}
             />
         </main>

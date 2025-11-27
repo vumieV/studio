@@ -8,8 +8,9 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { User, Briefcase, GraduationCap, Wrench, Trash2, PlusCircle } from 'lucide-react';
-import { useEffect } from 'react';
+import { User, Briefcase, GraduationCap, Wrench, Trash2, PlusCircle, Image as ImageIcon } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import Image from 'next/image';
 
 const profileSchema = z.object({
   personal: z.object({
@@ -20,6 +21,7 @@ const profileSchema = z.object({
     linkedin: z.string().url("Invalid URL").optional().or(z.literal('')),
     website: z.string().url("Invalid URL").optional().or(z.literal('')),
     summary: z.string().optional(),
+    profilePicture: z.string().nullable().optional(),
   }),
   experience: z.array(z.object({
     id: z.string(),
@@ -60,10 +62,25 @@ export function ProfileForm({ initialData, onProfileChange }: ProfileFormProps) 
   const { fields: eduFields, append: appendEdu, remove: removeEdu } = useFieldArray({ control: form.control, name: "education" });
   const { fields: skillFields, append: appendSkill, remove: removeSkill } = useFieldArray({ control: form.control, name: "skills" });
 
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
   useEffect(() => {
     const subscription = form.watch((value) => onProfileChange(value as ProfileData));
     return () => subscription.unsubscribe();
   }, [form, onProfileChange]);
+
+  const handlePictureUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        form.setValue('personal.profilePicture', reader.result as string, { shouldDirty: true });
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const profilePicture = form.watch('personal.profilePicture');
 
   return (
     <Form {...form}>
@@ -72,6 +89,35 @@ export function ProfileForm({ initialData, onProfileChange }: ProfileFormProps) 
           <AccordionItem value="personal">
             <AccordionTrigger><div className="flex items-center gap-2 font-semibold"><User size={18} /> Personal Details</div></AccordionTrigger>
             <AccordionContent className="space-y-4 p-1 pt-4">
+              <FormItem>
+                <FormLabel>Profile Picture</FormLabel>
+                <div className="flex items-center gap-4">
+                  <div className="w-20 h-20 rounded-full bg-muted flex items-center justify-center overflow-hidden">
+                    {profilePicture ? (
+                      <Image src={profilePicture} alt="Profile" width={80} height={80} className="object-cover h-full w-full" />
+                    ) : (
+                      <ImageIcon className="w-8 h-8 text-muted-foreground" />
+                    )}
+                  </div>
+                  <div className="flex-1 space-y-2">
+                    <Button type="button" size="sm" variant="outline" onClick={() => fileInputRef.current?.click()}>
+                      Upload Image
+                    </Button>
+                     <Input 
+                      type="file" 
+                      className="hidden" 
+                      ref={fileInputRef} 
+                      onChange={handlePictureUpload}
+                      accept="image/png, image/jpeg, image/gif"
+                    />
+                    {profilePicture && (
+                       <Button type="button" size="sm" variant="ghost" className="text-destructive" onClick={() => form.setValue('personal.profilePicture', null, { shouldDirty: true })}>
+                        Remove
+                      </Button>
+                    )}
+                  </div>
+                </div>
+              </FormItem>
               <FormField name="personal.fullName" control={form.control} render={({ field }) => <FormItem><FormLabel>Full Name</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>} />
               <FormField name="personal.email" control={form.control} render={({ field }) => <FormItem><FormLabel>Email</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>} />
               <FormField name="personal.phone" control={form.control} render={({ field }) => <FormItem><FormLabel>Phone</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>} />

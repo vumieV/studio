@@ -6,6 +6,7 @@ export type PersonalDetails = {
   linkedin: string;
   website: string;
   summary: string;
+  profilePicture?: string | null;
 };
 
 export type WorkExperience = {

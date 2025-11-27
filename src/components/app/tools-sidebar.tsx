@@ -15,8 +15,17 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { Gem, KeyRound, LayoutTemplate, ScanSearch, Download, Loader2 } from 'lucide-react';
+import { Gem, KeyRound, LayoutTemplate, ScanSearch, Download, Loader2, Palette } from 'lucide-react';
 import type { Dispatch, SetStateAction } from 'react';
+
+const colorPresets = {
+    'Indigo': '231 48% 48%', // Default
+    'Violet': '252 54% 44%', // Accent
+    'Blue': '221 83% 53%',
+    'Teal': '173 58% 39%',
+    'Red': '0 72% 51%',
+    'Orange': '25 95% 53%',
+};
 
 interface ToolsSidebarProps {
     profile: ProfileData;
@@ -26,6 +35,8 @@ interface ToolsSidebarProps {
     onMatch: (jobDesc: string) => void;
     onExport: (format: 'html' | 'pdf') => void;
     setSelectedTemplate: Dispatch<SetStateAction<string>>;
+    primaryColor: string;
+    setPrimaryColor: Dispatch<SetStateAction<string>>;
     isGenerating: boolean;
     isOptimizing: boolean;
     isMatching: boolean;
@@ -47,6 +58,8 @@ export function ToolsSidebar({
     onMatch,
     onExport,
     setSelectedTemplate,
+    primaryColor,
+    setPrimaryColor,
     isGenerating,
     isOptimizing,
     isMatching,
@@ -192,6 +205,31 @@ export function ToolsSidebar({
                         <div className="flex items-center space-x-2"><RadioGroupItem value="modern" id="t-modern" /><Label htmlFor="t-modern">Modern</Label></div>
                         <div className="flex items-center space-x-2"><RadioGroupItem value="creative" id="t-creative" /><Label htmlFor="t-creative">Creative</Label></div>
                     </RadioGroup>
+                </CardContent>
+            </Card>
+
+             <Card>
+                <CardHeader className="p-4">
+                    <div className="flex items-center gap-3">
+                        <Palette size={24} className="text-primary" />
+                        <div>
+                            <h3 className="font-semibold">Color Scheme</h3>
+                            <p className="text-sm text-muted-foreground font-normal">Pick a primary color.</p>
+                        </div>
+                    </div>
+                </CardHeader>
+                <CardContent className="p-4 pt-0">
+                    <div className="flex flex-wrap gap-3">
+                        {Object.entries(colorPresets).map(([name, hsl]) => (
+                            <button
+                                key={name}
+                                title={name}
+                                onClick={() => setPrimaryColor(hsl)}
+                                className={`w-8 h-8 rounded-full border-2 transition-transform hover:scale-110 ${primaryColor === hsl ? 'border-ring' : 'border-transparent'}`}
+                                style={{ backgroundColor: `hsl(${hsl})` }}
+                            />
+                        ))}
+                    </div>
                 </CardContent>
             </Card>
 
