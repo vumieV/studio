@@ -98,7 +98,7 @@ export function ToolsSidebar({
                     <CardDescription>Use AI to enhance your resume.</CardDescription>
                 </CardHeader>
                 <CardContent className="p-4 pt-0">
-                    <Button onClick={onGenerate} disabled={isGenerating} className="w-full">
+                    <Button onClick={onGenerate} disabled={isGenerating} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
                         {isGenerating && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                         Generate AI Summary & Content
                     </Button>
@@ -123,7 +123,7 @@ export function ToolsSidebar({
                                     value={jobDescToMatch}
                                     onChange={(e) => setJobDescToMatch(e.target.value)}
                                 />
-                                <Button onClick={() => onMatch(jobDescToMatch)} disabled={isMatching || !jobDescToMatch} className="w-full">
+                                <Button onClick={() => onMatch(jobDescToMatch)} disabled={isMatching || !jobDescToMatch} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
                                     {isMatching && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                                     Match with Profile
                                 </Button>
@@ -157,7 +157,7 @@ export function ToolsSidebar({
                                     <Label htmlFor="job-desc-optimize" className="text-sm font-medium">Job Description (Optional)</Label>
                                     <Textarea id="job-desc-optimize" placeholder="Paste job description here..." rows={6} value={jobDescToOptimize} onChange={e => setJobDescToOptimize(e.target.value)} />
                                 </div>
-                                <Button onClick={() => onOptimize(industryToOptimize, jobDescToOptimize)} disabled={isOptimizing || !industryToOptimize} className="w-full">
+                                <Button onClick={() => onOptimize(industryToOptimize, jobDescToOptimize)} disabled={isOptimizing || !industryToOptimize} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
                                     {isOptimizing && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                                     Optimize Content
                                 </Button>
